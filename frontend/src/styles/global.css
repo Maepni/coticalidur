@@ -1,0 +1,208 @@
+/* ── Design tokens — identidad.md (paleta Calidur) ─────────────────────────── */
+:root {
+  /* Paleta Calidur — marca */
+  --c-black:      #000000;   /* Calidur Black */
+  --c-white:      #FFFFFF;   /* Pure White */
+  --c-fog:        #F9F9F9;   /* Calidur White — fondos suaves */
+  --c-graphite:   #111111;   /* Graphite Text — texto principal */
+  --c-charcoal:   #1F1F1F;   /* Charcoal UI */
+  --c-mid-gray:   #6B6B6B;   /* Mid Gray */
+  --c-line-gray:  #D9D9D9;   /* Line Gray */
+
+  /* Rojo Calidur */
+  --c-red:        #FF0000;   /* Red Logo */
+  --c-red-cta:    #E60000;   /* Red CTA */
+  --c-red-dark:   #B40000;   /* Red Dark */
+  --c-red-tint:   #FFE5E5;   /* Red Tint */
+
+  /* Cian Calidur */
+  --c-cyan:       #25FCFF;   /* Cyan Neon — focus / acento */
+  --c-cyan-deep:  #008082;
+  --c-cyan-dark:  #005C5E;
+  --c-cyan-tint:  #E6FEFF;
+
+  /* Alias semánticos — compatibles con código existente */
+  --c-navy:   var(--c-graphite);  /* oscuro principal (header, texto) */
+  --c-muted:  var(--c-mid-gray);
+  --c-lime:   var(--c-red);       /* CTA — antes lima, ahora rojo */
+  --c-border: var(--c-line-gray);
+
+  --c-bg:      var(--c-fog);
+  --c-surface: var(--c-white);
+  --c-text:    var(--c-graphite);
+
+  /* Estados */
+  --c-success: #12B76A;
+  --c-error:   #F04438;
+  --c-warning: #F79009;
+
+  /* Agotado — tinta roja */
+  --c-agotado-bg:   var(--c-red-tint);
+  --c-agotado-text: var(--c-red-dark);
+
+  /* Oferta — rojo sobre blanco */
+  --c-oferta-bg:   var(--c-red);
+  --c-oferta-text: var(--c-white);
+
+  /* Tipografía — Space Grotesk + Inter */
+  --font-heading: 'Space Grotesk', system-ui, sans-serif;
+  --font-ui:      'Inter', system-ui, sans-serif;
+
+  /* Radio */
+  --radius:    8px;
+  --radius-lg: 12px;
+
+  /* Sombras — flat style, negras sutiles */
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.06);
+  --shadow-sm: 0 2px 6px rgb(0 0 0 / 0.08);
+  --shadow-md: 0 4px 14px rgb(0 0 0 / 0.10);
+
+  /* Transiciones */
+  --t-fast: 150ms ease;
+  --t-base: 200ms ease;
+
+  /* Z-index */
+  --z-sticky:  10;
+  --z-overlay: 20;
+  --z-modal:   30;
+}
+
+/* ── Reset mínimo ───────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Base ────────────────────────────────────────────────────────────────────── */
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--c-text);
+  background: var(--c-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--c-navy);
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font-family: var(--font-ui);
+  cursor: pointer;
+}
+
+input, select, textarea {
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+}
+
+/* ── Botones base ────────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: var(--radius);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-family: var(--font-ui);
+  line-height: 1;
+  border: none;
+  cursor: pointer;
+  transition: background-color var(--t-fast), color var(--t-fast), opacity var(--t-fast);
+  white-space: nowrap;
+}
+
+/* Botón primario — rojo Calidur */
+.btn--primary {
+  background: var(--c-red);
+  color: var(--c-white);
+}
+.btn--primary:hover:not(:disabled) {
+  background: var(--c-red-cta);
+}
+.btn--primary:focus-visible {
+  outline: 2px solid var(--c-cyan);
+  outline-offset: 2px;
+}
+.btn--primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Botón secundario — contorno navy */
+.btn--secondary {
+  background: transparent;
+  color: var(--c-navy);
+  border: 1.5px solid var(--c-navy);
+}
+.btn--secondary:hover:not(:disabled) {
+  background: var(--c-navy);
+  color: var(--c-white);
+}
+.btn--secondary:focus-visible {
+  outline: 2px solid var(--c-cyan);
+  outline-offset: 2px;
+}
+.btn--secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Botón ghost — muted, para acciones destructivas */
+.btn--ghost {
+  background: transparent;
+  color: var(--c-muted);
+  border: none;
+  padding: 0.375rem 0.625rem;
+}
+.btn--ghost:hover:not(:disabled) {
+  color: var(--c-error);
+  background: #fff0ef;
+}
+
+/* Botón full-width */
+.btn--full { width: 100%; }
+
+/* ── Accesibilidad ───────────────────────────────────────────────────────────── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Focus visible global */
+:focus-visible {
+  outline: 2px solid var(--c-cyan);
+  outline-offset: 2px;
+}
+
+/* Motion reducida */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

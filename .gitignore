@@ -1,0 +1,36 @@
+# Dependencias
+node_modules/
+
+# Variables de entorno (contienen secretos)
+.env
+.env.local
+.env.*.local
+
+# Build del frontend
+frontend/dist/
+frontend/build/
+
+# Build del backend (si se compila)
+backend/dist/
+backend/build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude Code (sesiones internas)
+.claude/
+
+# Cache de Vite y TypeScript
+frontend/.vite/
+*.tsbuildinfo

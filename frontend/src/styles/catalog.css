@@ -1,0 +1,337 @@
+/* ── Catálogo de productos — catalog.css ────────────────────────────────────── */
+/* Usa tokens de global.css. No redefinir :root aquí.                          */
+
+/* ── Sección contenedora ────────────────────────────────────────────────────── */
+.catalog-section {
+  padding: 1.25rem 1.5rem;
+  background: var(--c-bg);
+  min-height: 100%;
+}
+
+/* ── Toolbar (búsqueda + filtros) ─────────────────────────────────────────────*/
+.catalog-toolbar {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+}
+
+/* ── Campo de búsqueda ───────────────────────────────────────────────────────── */
+.catalog-busqueda {
+  flex: 1;
+  min-width: 220px;
+  position: relative;
+}
+
+.catalog-busqueda input {
+  width: 100%;
+  padding: 0.5625rem 0.875rem 0.5625rem 2.5rem;
+  border: 1.5px solid var(--c-border);
+  border-radius: var(--radius);
+  font-size: 0.9375rem;
+  font-family: var(--font-ui);
+  color: var(--c-text);
+  background: var(--c-white);
+  outline: none;
+  transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+
+.catalog-busqueda input::placeholder { color: var(--c-muted); }
+
+.catalog-busqueda input:focus {
+  border-color: var(--c-cyan);
+  box-shadow: 0 0 0 3px rgb(37 252 255 / 0.18);
+}
+
+/* Ícono lupa */
+.catalog-busqueda::before {
+  content: '';
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  background: var(--c-muted);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") center / contain no-repeat;
+  pointer-events: none;
+}
+
+/* ── Filtros ─────────────────────────────────────────────────────────────────── */
+.catalog-filtros {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.filtro-select {
+  padding: 0.5625rem 2rem 0.5625rem 0.875rem;
+  border: 1.5px solid var(--c-border);
+  border-radius: var(--radius);
+  background: var(--c-white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23667085' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 0.5rem center / 16px no-repeat;
+  -webkit-appearance: none;
+  appearance: none;
+  font-size: 0.9rem;
+  font-family: var(--font-ui);
+  color: var(--c-text);
+  cursor: pointer;
+  min-width: 170px;
+  outline: none;
+  transition: border-color var(--t-fast);
+}
+
+.filtro-select:focus {
+  border-color: var(--c-cyan);
+  box-shadow: 0 0 0 3px rgb(37 252 255 / 0.18);
+}
+
+/* ── Grid de productos ───────────────────────────────────────────────────────── */
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 1.125rem;
+}
+
+.catalog-estado {
+  grid-column: 1 / -1;
+  padding: 3rem 1rem;
+  text-align: center;
+  color: var(--c-muted);
+  font-size: 0.9375rem;
+}
+
+.catalog-error {
+  grid-column: 1 / -1;
+  padding: 0.75rem 1rem;
+  background: #fff0ef;
+  border: 1px solid #fca5a5;
+  border-radius: var(--radius);
+  color: var(--c-error);
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+}
+
+/* ── Tarjeta de producto ─────────────────────────────────────────────────────── */
+.product-card {
+  position: relative;
+  background: var(--c-white);
+  border: 1.5px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  cursor: default;
+  transition: box-shadow var(--t-base), transform var(--t-base), border-color var(--t-base);
+}
+
+.product-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: rgb(0 0 0 / 0.18);
+  transform: translateY(-2px);
+}
+
+/* Tarjeta agotada — reducida visualmente */
+.product-card--agotado {
+  opacity: 0.72;
+}
+.product-card--agotado:hover {
+  transform: none;
+  box-shadow: var(--shadow-xs);
+  border-color: var(--c-border);
+}
+
+/* Imagen */
+.product-card__image-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--c-fog);
+  overflow: hidden;
+}
+
+.product-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 0.625rem;
+  box-sizing: border-box;
+  transition: transform var(--t-base);
+}
+
+.product-card:hover .product-card__image {
+  transform: scale(1.03);
+}
+
+.product-card__image--fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--c-muted);
+  font-size: 0.75rem;
+}
+
+/* Badge Agotado — parte superior (FR-005) */
+.product-badge-agotado {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: var(--c-agotado-bg);
+  color: var(--c-agotado-text);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  font-family: var(--font-ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 0.25rem 0.5rem;
+  border-bottom: 1px solid #fca5a5;
+}
+
+/* Cuerpo de la tarjeta */
+.product-card__body {
+  padding: 0.875rem 0.875rem 0.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.product-card__nombre {
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--c-text);
+  line-height: 1.35;
+  margin: 0;
+  /* Clamp a 2 líneas */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.product-card__meta {
+  font-size: 0.75rem;
+  color: var(--c-muted);
+  margin: 0;
+}
+
+/* Bloque de precios */
+.product-card__precios {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.product-card__precio-final {
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--c-navy);
+}
+
+.product-card__precio-original {
+  font-size: 0.75rem;
+  color: var(--c-muted);
+  text-decoration: line-through;
+}
+
+/* Badge Oferta — lima sobre navy (FR-004) */
+.product-badge-oferta {
+  display: inline-flex;
+  align-items: center;
+  background: var(--c-lime);
+  color: var(--c-navy);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  font-family: var(--font-ui);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  width: fit-content;
+}
+
+/* Footer de tarjeta */
+.product-card__footer {
+  padding: 0.5rem 0.875rem 0.875rem;
+}
+
+/* Botón Agregar */
+.btn-agregar {
+  width: 100%;
+  padding: 0.5625rem;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-family: var(--font-ui);
+  cursor: pointer;
+  transition: background-color var(--t-fast), color var(--t-fast);
+}
+
+/* Disponible — CTA rojo Calidur */
+.btn-agregar--disponible {
+  background: var(--c-red);
+  color: var(--c-white);
+}
+.btn-agregar--disponible:hover {
+  background: var(--c-red-cta);
+}
+.btn-agregar--disponible:focus-visible {
+  outline: 2px solid var(--c-cyan);
+  outline-offset: 2px;
+}
+
+/* Agotado — deshabilitado, tenue */
+.btn-agregar--agotado {
+  background: #F9F9F9;
+  color: #A0A0A0;
+  cursor: not-allowed;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────────── */
+@media (max-width: 639px) {
+  .catalog-section {
+    padding: 1rem;
+  }
+
+  .catalog-grid {
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .catalog-toolbar {
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+
+  .catalog-busqueda {
+    min-width: 100%;
+  }
+
+  .catalog-filtros {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.5rem;
+  }
+
+  .filtro-select {
+    width: 100%;
+    min-width: unset;
+  }
+}
+
+@media (min-width: 1280px) {
+  .catalog-grid {
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  }
+}

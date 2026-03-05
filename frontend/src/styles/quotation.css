@@ -1,0 +1,252 @@
+/* ── Panel de cotización — quotation.css ────────────────────────────────────── */
+/* Usa tokens de global.css.                                                    */
+
+/* ── Tabla de líneas ─────────────────────────────────────────────────────────── */
+.quote-empty {
+  padding: 2rem 1.25rem;
+  text-align: center;
+  color: var(--c-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.quote-empty__icon {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 0.75rem;
+  opacity: 0.35;
+}
+
+.quote-line-list {
+  list-style: none;
+}
+
+.quote-line {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.375rem 0.75rem;
+  padding: 0.875rem 1.25rem;
+  border-bottom: 1px solid var(--c-border);
+  align-items: start;
+  transition: background var(--t-fast);
+}
+
+.quote-line:hover {
+  background: var(--c-fog);
+}
+
+.quote-line__info {
+  min-width: 0;
+}
+
+.quote-line__nombre {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--c-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.quote-line__meta {
+  font-size: 0.75rem;
+  color: var(--c-muted);
+  margin-top: 0.1rem;
+}
+
+.quote-line__oferta-tag {
+  display: inline-block;
+  background: var(--c-lime);
+  color: var(--c-navy);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.1rem 0.35rem;
+  border-radius: 3px;
+  vertical-align: middle;
+  margin-left: 0.3rem;
+}
+
+/* Controles de cantidad + subtotal */
+.quote-line__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  padding-top: 0.125rem;
+}
+
+.quote-line__qty {
+  width: 60px;
+  padding: 0.3125rem 0.4rem;
+  border: 1.5px solid var(--c-border);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  color: var(--c-text);
+  text-align: center;
+  outline: none;
+  transition: border-color var(--t-fast);
+  -moz-appearance: textfield;
+}
+.quote-line__qty::-webkit-inner-spin-button,
+.quote-line__qty::-webkit-outer-spin-button { -webkit-appearance: none; }
+.quote-line__qty:focus {
+  border-color: var(--c-cyan);
+  box-shadow: 0 0 0 3px rgb(37 252 255 / 0.18);
+}
+
+.quote-line__subtotal {
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--c-navy);
+  white-space: nowrap;
+  min-width: 72px;
+  text-align: right;
+}
+
+/* Botón eliminar línea */
+.quote-line__remove {
+  background: transparent;
+  border: none;
+  padding: 0.25rem;
+  cursor: pointer;
+  color: var(--c-muted);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  transition: color var(--t-fast), background var(--t-fast);
+}
+.quote-line__remove:hover {
+  color: var(--c-error);
+  background: #fff0ef;
+}
+.quote-line__remove:focus-visible {
+  outline: 2px solid var(--c-cyan);
+  outline-offset: 1px;
+}
+
+/* ── Resumen: total + comentario + acciones ──────────────────────────────────── */
+.quote-summary {
+  padding: 1.125rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Línea de total */
+.quote-summary__total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.quote-summary__total-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--c-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.quote-summary__total-value {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--c-navy);
+}
+
+/* Campo comentario */
+.quote-summary__label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--c-text);
+  margin-bottom: 0.375rem;
+}
+
+.quote-summary__comment {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1.5px solid var(--c-border);
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-family: var(--font-ui);
+  color: var(--c-text);
+  resize: vertical;
+  min-height: 72px;
+  line-height: 1.5;
+  outline: none;
+  transition: border-color var(--t-fast);
+}
+.quote-summary__comment::placeholder { color: var(--c-muted); }
+.quote-summary__comment:focus {
+  border-color: var(--c-cyan);
+  box-shadow: 0 0 0 3px rgb(37 252 255 / 0.18);
+}
+
+.quote-summary__char-count {
+  font-size: 0.75rem;
+  color: var(--c-muted);
+  text-align: right;
+  margin-top: 0.25rem;
+}
+
+/* Acciones post-confirmación */
+.quote-summary__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+/* Botón WhatsApp — verde WhatsApp */
+.btn--whatsapp {
+  background: #25D366;
+  color: #ffffff;
+}
+.btn--whatsapp:hover:not(:disabled) {
+  background: #20b858;
+}
+.btn--whatsapp:focus-visible {
+  outline: 2px solid var(--c-cyan);
+  outline-offset: 2px;
+}
+.btn--whatsapp:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Instrucción adjunto WhatsApp */
+.whatsapp-hint {
+  font-size: 0.75rem;
+  color: var(--c-muted);
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* Error inline */
+.action-error {
+  padding: 0.5rem 0.75rem;
+  background: #fff0ef;
+  border: 1px solid #fca5a5;
+  border-radius: var(--radius);
+  color: var(--c-error);
+  font-size: 0.8125rem;
+}
+
+/* Botón nueva cotización */
+.btn--reset {
+  background: transparent;
+  color: var(--c-muted);
+  border: 1.5px solid var(--c-border);
+  font-size: 0.875rem;
+  padding: 0.5rem 1rem;
+}
+.btn--reset:hover {
+  border-color: var(--c-navy);
+  color: var(--c-navy);
+}
