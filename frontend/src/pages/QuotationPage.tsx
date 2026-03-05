@@ -1,7 +1,7 @@
 // QuotationPage — pantalla principal del cotizador
 // Ref: spec §3.2 / §8.1 / §8.2 / §8.3 (responsive)
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { ProductPicker } from '@/components/catalogo/ProductPicker';
 import { QuoteLineTable } from '@/components/cotizacion/QuoteLineTable';
 import { QuoteSummary } from '@/components/cotizacion/QuoteSummary';

@@ -1,7 +1,7 @@
 // ProductPicker — catálogo completo con búsqueda, filtros y selección
 // Ref: spec §8.1 / FR-001, FR-002
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import type { Producto } from '@/types/producto';
 import { useProductos } from '@/hooks/useProductos';
 import { useCategorias } from '@/hooks/useCategorias';

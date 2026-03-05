@@ -1,7 +1,6 @@
 // FiltroCategoria — selects de categoría y subcategoría para el catálogo
 // FR-002: filtra por categoriaId y subcategoriaId
 
-import React from 'react';
 import type { CategoriaDTO, SubcategoriaDTO } from '@/api/categorias.api';
 import '@/styles/catalog.css';
 

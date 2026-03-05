@@ -1,7 +1,6 @@
 // QuoteLineTable — lista editable de líneas de cotización
 // Ref: spec §8.2 — editor cantidad, subtotal por línea
 
-import React from 'react';
 import type { LineaCotizacion } from '@/types/cotizacion';
 import '@/styles/quotation.css';
 

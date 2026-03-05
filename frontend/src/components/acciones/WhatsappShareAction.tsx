@@ -2,7 +2,7 @@
 // Ref: FR-011 / CF-03: enlace wa.me con mensaje prellenado, adjunto manual del PDF
 // El teléfono proviene del snapshot de empresa (companyPhone), no lo ingresa el usuario.
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { getWhatsAppLink } from '@/api/cotizaciones.api';
 
 interface WhatsappShareActionProps {

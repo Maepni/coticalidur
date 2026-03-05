@@ -1,7 +1,6 @@
 // QuoteSummary — total, comentario, confirmar y acciones post-confirmación
 // Ref: spec §8.2
 
-import React from 'react';
 import { PdfPreviewAction } from '../acciones/PdfPreviewAction';
 import { WhatsappShareAction } from '../acciones/WhatsappShareAction';
 import '@/styles/quotation.css';

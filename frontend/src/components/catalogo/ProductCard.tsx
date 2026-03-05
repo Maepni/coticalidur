@@ -2,7 +2,7 @@
 // FR-004: precio final + indicador "Oferta aplicada"
 // FR-005: badge "Agotado" en parte superior, botón deshabilitado
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import type { Producto } from '@/types/producto';
 import '@/styles/catalog.css';
 

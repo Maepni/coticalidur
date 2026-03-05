@@ -1,7 +1,7 @@
 // PdfPreviewAction — descarga el PDF de la cotización
 // Ref: FR-009 / CF-02 / spec §7
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { descargarPdf } from '@/api/cotizaciones.api';
 
 interface PdfPreviewActionProps {

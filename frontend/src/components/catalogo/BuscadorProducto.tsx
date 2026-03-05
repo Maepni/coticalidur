@@ -1,5 +1,4 @@
 // BuscadorProducto — campo de búsqueda por código/nombre (FR-001)
-import React from 'react';
 import '@/styles/catalog.css';
 
 interface BuscadorProductoProps {
